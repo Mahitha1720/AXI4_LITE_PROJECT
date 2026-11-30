@@ -1,3 +1,4 @@
+
 `include "uvm_macros.svh"
 import uvm_pkg::*;
 
@@ -17,6 +18,10 @@ initial begin
   ARESETN = 0;
   repeat(5) @(posedge ACLK);
   ARESETN = 1;
+  repeat(10) @(posedge ACLK);
+  ARESETN=0;
+  repeat(2) @(posedge ACLK);
+  ARESETN=1;
 end
 
 axi_if vif(.ACLK(ACLK), .ARESETN(ARESETN));
@@ -62,12 +67,12 @@ initial begin
 
   run_test();
 end
-  
+
   initial begin
-  #100_000;   // adjust up if legitimate runs take longer than this
-  `uvm_fatal("WATCHDOG", "Simulation timed out -- likely a driver/DUT handshake deadlock")
+  #100000;
+  `uvm_fatal("TIMEOUT", "Timed out: AWVALID and WVALID high at the same time")
 end
-  
+
 
 endmodule
 
