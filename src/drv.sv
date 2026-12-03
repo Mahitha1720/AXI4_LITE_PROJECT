@@ -31,12 +31,6 @@ class drv extends uvm_driver #(trans);
 
     forever begin
       seq_item_port.get_next_item(drv2dut);
-
-      $display("[%0t] DRV: is_write=%0d AWADDR=%h WSTRB=%h aw_delay=%0d w_delay=%0d ar_delay=%0d",
-               $time,  drv2dut.is_write, drv2dut.AWADDR,
-               drv2dut.WSTRB, drv2dut.aw_delay,
-               drv2dut.w_delay, drv2dut.ar_delay);
-
       if(drv2dut.is_write)
         drive_write(drv2dut);
       else
