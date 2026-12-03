@@ -30,11 +30,6 @@ class inmon extends uvm_monitor;
         aw_tr.AWADDR = vif.in_mon_cb.AWADDR;
         aw_tr.AWPROT = vif.in_mon_cb.AWPROT;
         aw_pending   = 1;
-        $display("[%0t] AWV=%b AWR=%b WV=%b WR=%b BV=%b BR=%b",
-         $time,
-         vif.in_mon_cb.AWVALID, vif.in_mon_cb.AWREADY,
-         vif.in_mon_cb.WVALID, vif.in_mon_cb.WREADY,
-         vif.in_mon_cb.BVALID, vif.in_mon_cb.BREADY);
       end
 
 
