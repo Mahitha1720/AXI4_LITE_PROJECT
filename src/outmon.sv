@@ -36,11 +36,6 @@ class outmon extends uvm_monitor;
         tr.RRESP    = vif.out_mon_cb.RRESP;
         outmon_port.write(tr);
       end
-      $display("[%0t] AWV=%b AWR=%b WV=%b WR=%b BV=%b BR=%b",
-         $time,
-         vif.out_mon_cb.AWVALID, vif.out_mon_cb.AWREADY,
-         vif.out_mon_cb.WVALID, vif.out_mon_cb.WREADY,
-         vif.out_mon_cb.BVALID, vif.out_mon_cb.BREADY,);
     end
   endtask
 endclass
