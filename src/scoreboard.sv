@@ -54,7 +54,6 @@ class scoreboard extends uvm_scoreboard;
     ro_region = (word_addr >= 10) && (word_addr <= 12);
     oob       = (word_addr >= 16);
 
-    // this decode block was missing -- exp_resp was silently defaulting to 0
     if(oob) begin
       exp_resp = 2'b11;
       reason = "OUT_OF_RANGE";
